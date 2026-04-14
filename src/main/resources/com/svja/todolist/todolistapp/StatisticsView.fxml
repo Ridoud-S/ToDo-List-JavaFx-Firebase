@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.todolist.todolistapp.controller.StatisticsController">
+
+    <top>
+        <VBox styleClass="topbar">
+
+            <Label text="◉  Estadísticas de Tareas" styleClass="label-section" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="📅  Periodo:" />
+                <ComboBox fx:id="cmbPeriodo" prefWidth="150.0" />
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="15.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+
+            <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                <Label text="Estado de Tareas" styleClass="detail-panel-title" />
+                <PieChart fx:id="pieEstado" animated="true"
+                          labelsVisible="true" legendVisible="true"
+                          VBox.vgrow="ALWAYS" />
+            </VBox>
+
+            <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                <Label text="Tareas por Categoría" styleClass="detail-panel-title" />
+                <BarChart fx:id="barCategorias" animated="true"
+                          legendVisible="false" VBox.vgrow="ALWAYS">
+                    <xAxis>
+                        <CategoryAxis label="Categoría" />
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Total" minorTickVisible="false" />
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

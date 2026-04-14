@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="660.0" prefWidth="1050.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.todolist.todolistapp.controller.DashboardController">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="210.0">
+
+            <Label text="✔  ToDo List" styleClass="sidebar-title" />
+
+            <Separator />
+
+            <Label fx:id="lblSidebarUser" text="Usuario" styleClass="sidebar-user" />
+
+            <Separator />
+
+            <Button text="☰  Mis Tareas" maxWidth="Infinity"
+                    styleClass="nav-btn-active" />
+
+            <Button text="◉  Estadísticas" maxWidth="Infinity"
+                    onAction="#handleVerEstadisticas"
+                    styleClass="nav-btn" />
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Separator />
+
+            <Button text="⏻  Cerrar Sesión" maxWidth="Infinity"
+                    onAction="#handleLogout"
+                    styleClass="btn-logout" />
+
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <BorderPane>
+
+            <!-- TOPBAR -->
+            <top>
+                <VBox styleClass="topbar">
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Gestión de Tareas" styleClass="topbar-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <Label text="Exportar:" style="-fx-text-fill: #64748B;" />
+
+                        <Button text="📄  PDF" onAction="#handleExportPdf"
+                                styleClass="btn-export-pdf" />
+
+                        <Button text="📋  Excel" onAction="#handleExportExcel"
+                                styleClass="btn-export-excel" />
+
+                        <Button text="◉  Estadísticas" onAction="#handleVerEstadisticas"
+                                styleClass="btn-stats" />
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <Label text="🔍  Buscar:" />
+                        <TextField fx:id="txtSearch" prefWidth="200.0"
+                                   promptText="Nombre de la tarea..." />
+                        <Label text="Categoría:" />
+                        <ComboBox fx:id="cmbFilterCategory" prefWidth="150.0"
+                                  promptText="Todas" />
+                    </HBox>
+
+                </VBox>
+            </top>
+
+            <!-- TABLA DE TAREAS -->
+            <center>
+                <VBox>
+                    <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                    </padding>
+                    <TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colName"         prefWidth="180.0" text="Nombre" />
+                            <TableColumn fx:id="colStatus"       prefWidth="110.0" text="Estatus" />
+                            <TableColumn fx:id="colDueDate"      prefWidth="120.0" text="Vencimiento" />
+                            <TableColumn fx:id="colCreationDate" prefWidth="120.0" text="Creación" />
+                            <TableColumn fx:id="colCategories"   prefWidth="220.0" text="Categorías" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </center>
+
+            <!-- PANEL DERECHO — Formulario -->
+            <right>
+                <VBox styleClass="detail-panel" prefWidth="270.0">
+
+                    <Label text="✎  Detalles de la Tarea"
+                           styleClass="detail-panel-title" />
+
+                    <Separator />
+
+                    <VBox spacing="4.0">
+                        <Label text="Nombre:" />
+                        <TextField fx:id="txtTaskName"
+                                   promptText="Ej. Estudiar Cálculo" />
+                    </VBox>
+
+                    <VBox spacing="4.0">
+                        <Label text="Descripción:" />
+                        <TextArea fx:id="txtTaskDesc" prefHeight="75.0"
+                                  promptText="Detalles de la actividad..."
+                                  wrapText="true" />
+                    </VBox>
+
+                    <VBox spacing="4.0">
+                        <Label text="Estatus:" />
+                        <ComboBox fx:id="cmbStatus" maxWidth="Infinity" />
+                    </VBox>
+
+                    <VBox spacing="4.0">
+                        <Label text="Fecha de Vencimiento:" />
+                        <DatePicker fx:id="dpDueDate" maxWidth="Infinity" />
+                    </VBox>
+
+                    <VBox spacing="4.0">
+                        <Label text="Categorías (separadas por coma):" />
+                        <TextField fx:id="txtCategories"
+                                   promptText="Ej. Universidad, Urgente" />
+                    </VBox>
+
+                    <Separator />
+
+                    <HBox spacing="8.0" alignment="CENTER">
+                        <Button fx:id="btnSave" text="💾  Guardar"
+                                onAction="#handleSaveTask"
+                                prefWidth="85.0" styleClass="btn-success" />
+                        <Button fx:id="btnDelete" text="🗑  Eliminar"
+                                disable="true"
+                                onAction="#handleDeleteTask"
+                                prefWidth="85.0" styleClass="btn-danger" />
+                        <Button text="✕  Limpiar"
+                                onAction="#clearForm"
+                                prefWidth="70.0" styleClass="btn-secondary" />
+                    </HBox>
+
+                </VBox>
+            </right>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

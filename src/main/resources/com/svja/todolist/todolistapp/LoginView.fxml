@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane styleClass="login-root"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.todolist.todolistapp.controller.LoginController"
+            prefHeight="450.0" prefWidth="400.0">
+
+    <BorderPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <center>
+            <VBox styleClass="login-card" alignment="CENTER" maxWidth="340.0">
+
+                <Label text="✔ ToDo List" styleClass="login-title" />
+
+                <TextField fx:id="txtUsername" promptText="Usuario" maxWidth="Infinity" />
+                <PasswordField fx:id="txtPassword" promptText="Contraseña" maxWidth="Infinity" />
+
+                <Label fx:id="lblMessage" text="" wrapText="true"
+                       alignment="CENTER" styleClass="lbl-error" />
+
+                <HBox spacing="10.0" alignment="CENTER">
+                    <Button fx:id="btnLogin" text="→  Entrar"
+                            onAction="#handleLogin"
+                            prefWidth="130.0" styleClass="btn-primary" />
+                    <Button text="＋  Registrarse"
+                            onAction="#handleRegister"
+                            prefWidth="130.0" styleClass="btn-secondary" />
+                </HBox>
+
+            </VBox>
+        </center>
+    </BorderPane>
+
+</AnchorPane>
